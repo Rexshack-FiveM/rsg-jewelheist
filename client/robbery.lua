@@ -36,7 +36,8 @@ local function watch()
     local ped, now, p = PlayerPedId(), GetGameTimer(), phase()
     if not Jewel.inside or not p or p == 'over' or p == 'closed' or IsEntityDead(ped) then heldSince = nil return 300 end
     if p == 'idle' then
-        if now < askedAt + 1500 or harmless(ped) then heldSince = nil return 0 end
+        if harmless(ped) then heldSince = nil return 200 end
+        if now < askedAt + 1500 then heldSince = nil return 0 end
         if IsPedShooting(ped) and not IsPedCurrentWeaponSilenced(ped) then holdup() return 0 end
         if not Jewel.aimedAt() then heldSince = nil return 0 end
         heldSince = heldSince or now

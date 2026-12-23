@@ -329,6 +329,11 @@ local function tickStore(now)
             end
             return
         end
+        local freed = false -- a case somebody started on and never finished
+        for _, c in ipairs(s.cases) do
+            if c.by and GetGameTimer() - c.at > HOLD_MS then c.by, c.at, freed = nil, nil, true end
+        end
+        if freed then sync() end
         if s.alarmAt and now >= s.alarmAt and not s.alarm then
             alarm()
             sync()

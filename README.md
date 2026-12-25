@@ -30,7 +30,7 @@ To try it (permission `rsg.admin`): `/jewelheist` opens the store again, clears 
 See DOCS.md for details.
 
 ## Police and reputation
-- When the alarm goes off, everybody working as police gets a message and a mark on the map for 3 minutes. `Config.MinPolice` can require police to be working first (off).
+- When the alarm goes off, everybody working as police gets a message and a mark on the map for 3 minutes. At least 1 officer has to be on duty before it can start (`Config.MinPolice`).
 - Whoever is working as police or medic cannot take part.
 - **Reputation:** everybody who is paid gets 8 Street points and loses 8 Citizen points, when rsg-reputation is running. Change it with `Config.Reputation`, or set it to `false`.
 

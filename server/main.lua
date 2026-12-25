@@ -96,6 +96,15 @@ local function police()
     end
     return list
 end
+
+-- Officers on duty, for Config.MinPolice. Without rsg-police everybody working the job counts.
+local function onDuty()
+    if GetResourceState('rsg-police') == 'started' then
+        local ok, list = pcall(function() return exports['rsg-police']:GetOfficers() end)
+        if ok and type(list) == 'table' then return #list end
+    end
+    return #police()
+end
 local function alarm()
     if store.alarm then return end
     store.alarm = true
@@ -124,11 +133,13 @@ local function join(cid)
 end
 
 -- Starts a heist, or says why not.
+local testing -- the staff member who used the test command: their next heist needs no police
 local function begin(src, how)
     if store.phase ~= 'idle' then return fail(store.phase == 'closed' and 'err_closed' or 'err_generic') end
     local cid, bad = allowed(src)
     if not cid then return bad end
-    if Config.MinPolice > 0 and #police() < Config.MinPolice then return fail('err_police') end
+    if testing ~= cid and Config.MinPolice > 0 and onDuty() < Config.MinPolice then return fail('err_police') end
+    testing = nil
     join(cid)
     nextId = nextId + 1
     local now = os.time()
@@ -410,7 +421,7 @@ if Config.TestCommand then
         local cid = core:GetCitizenId(src)
         if not cid then return end
         fresh()
-        cooldown[cid] = nil
+        cooldown[cid], testing = nil, cid
         if runs[src] then runs[src] = nil syncRun(src) end
         if args[1] == 'gas' then
             local res = begin(src, 'gas')

@@ -4,7 +4,7 @@ Config = {}
 Config.MaxCrew = 4            -- how many players can take jewels in one heist
 Config.PlayerCooldown = 60    -- minutes before a character who took part can take part again
 Config.StoreCooldown = 60     -- minutes after a heist before the store is open again
-Config.MinPolice = 0          -- players working as police needed before it can start (0: none)
+Config.MinPolice = 1          -- officers on duty (rsg-police) needed before it can start (0: none). The staff test command skips this
 Config.BlockedJobs = { 'police', 'ambulance' } -- whoever is working one of these cannot take part
 Config.Harmless = { 'weapon_flashlight' }      -- items in hand that scare nobody and break no glass
 

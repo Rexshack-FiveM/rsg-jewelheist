@@ -88,5 +88,8 @@ Events: `start`, `paid`, `lost`, `admin` (`Config.LogStart`, `LogPaid`, `LogLost
 - A case somebody started on and never finished is free for the others again after 15 seconds.
 - The store check runs less often while the player is unarmed.
 
+## 1.0.2: police needed
+`Config.MinPolice` is now 1, and it counts officers on duty in rsg-police (without rsg-police: everybody working the job). `/jewelheist` skips it, so staff can test alone.
+
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store

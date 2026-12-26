@@ -43,6 +43,9 @@ Logged: heists started (`Config.LogStart`), jewels sold (`Config.LogPaid`), jewe
 - A case somebody started on and never finished is free for the others again after 15 seconds.
 - The store check runs less often while the player is unarmed.
 
+## 1.1.0: security cameras
+With rsg-cctv running, the cameras of the store decide what the police hear when the alarm goes off. Working cameras add a description of the crew. Dark ones leave only the part of the map: no blip and no description. Without rsg-cctv nothing changes.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

@@ -105,10 +105,24 @@ local function onDuty()
     end
     return #police()
 end
+-- What the security cameras of rsg-cctv make of the alarm: nil (no cameras, or no rsg-cctv), true (they saw it) or false (they are dark, and
+-- the police already got a vague warning instead of this one).
+local function cameras(site, people)
+    if GetResourceState('rsg-cctv') ~= 'started' then return nil end
+    local ok, res = pcall(function() return exports['rsg-cctv']:Alarm(site, people, 'robbery') end)
+    if ok then return res end
+end
 local function alarm()
     if store.alarm then return end
     store.alarm = true
     if not Config.Police.alert then return end
+    local people = {}
+    for _, id in ipairs(GetPlayers()) do
+        id = tonumber(id)
+        local cid = core:GetCitizenId(id)
+        if cid and store.crew[cid] then people[#people + 1] = id end
+    end
+    if cameras('jewel', people) == false then return end
     core:NotifyJob(Config.Police.job, { description = L('police_alert'), type = 'warn', icon = 'shield' })
     if Config.Police.blip then for _, src in ipairs(police()) do TriggerClientEvent('rsg-jewelheist:client:alarm', src) end end
 end

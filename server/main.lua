@@ -76,11 +76,26 @@ local function log(on, event, src, title, level, fields)
     if on then core:Log('jewelheist', event, { src = src, title = title, level = level, fields = fields }) end
 end
 
+-- A puzzle of rsg-puzzles for a player: its number, or nil when it cannot be used. Its result can be asked once.
+local function newPuzzle(src, kind, level)
+    if GetResourceState('rsg-puzzles') ~= 'started' then return nil end
+    local ok, id = pcall(function() return exports['rsg-puzzles']:Create(src, kind, level) end)
+    return ok and id or nil
+end
+local function puzzleResult(src, id)
+    local ok, how = pcall(function() return exports['rsg-puzzles']:Result(src, id) end)
+    return ok and how or nil
+end
+-- Whether somebody on the roof can work on the alarm now.
+local function hackable()
+    return Config.Hack and store.phase == 'gas' and not store.hacked and not store.alarm and GetResourceState('rsg-puzzles') == 'started' or false
+end
+
 ---------------------------------------------------------------- what the players see
 local function view()
     local list = {}
     for i, c in ipairs(store.cases) do list[i] = (c.empty or c.by) and 2 or c.glass and 1 or 0 end
-    return { phase = store.phase, how = store.how, guard = store.guard, target = store.target, cases = list, alarm = store.alarm == true, left = store.till and math.max(0, store.till - os.time()) or nil }
+    return { phase = store.phase, how = store.how, guard = store.guard, target = store.target, cases = list, alarm = store.alarm == true, hack = hackable(), left = store.till and math.max(0, store.till - os.time()) or nil }
 end
 local function sync() TriggerClientEvent('rsg-jewelheist:client:store', -1, view()) end
 local function syncRun(src)
@@ -196,6 +211,41 @@ Callback.register('gas', function(src)
     return { ok = true, minutes = Config.GasMinutes }
 end)
 
+-- The alarm's circuit board on the roof: a puzzle, and more time when it is solved.
+local function onRoof(src)
+    local pos = posOf(src)
+    return pos ~= nil and pos.z >= Vangelico.roof and #(pos - Vangelico.vent) <= Config.VentDistance + 2.0 and able(src)
+end
+Callback.register('hack', function(src)
+    if not hackable() or not onRoof(src) then return fail('err_generic') end
+    local cid, bad = allowed(src)
+    if not cid then return bad end
+    local now, h = GetGameTimer(), store.hack
+    if h and h.by ~= src and now - h.at < 180000 then return fail('err_hack_taken') end
+    if store.hackLock and now < store.hackLock then return fail('err_hack_locked', math.ceil((store.hackLock - now) / 1000)) end
+    local id = newPuzzle(src, Config.Hack.puzzle, Config.Hack.level)
+    if not id then return fail('err_generic') end
+    join(cid)
+    store.hack = { by = src, id = id, at = now }
+    return { ok = true, id = id }
+end)
+Callback.register('hackDone', function(src)
+    local h = store.hack
+    if not h or h.by ~= src then return fail('err_generic') end
+    store.hack = nil
+    local how = puzzleResult(src, h.id)
+    if how == 'failed' then
+        store.hackLock = GetGameTimer() + Config.Hack.lock * 1000
+        return fail('err_hack_locked', Config.Hack.lock)
+    end
+    if how == 'stopped' then return { ok = true } end
+    if how ~= 'solved' or not hackable() or not onRoof(src) then return fail('err_generic') end
+    store.hacked = true
+    if store.till then store.till = store.till + Config.Hack.seconds end
+    sync()
+    return { ok = true, seconds = Config.Hack.seconds }
+end)
+
 -- A shot in the store. i: the case that was hit, or nil.
 RegisterNetEvent('rsg-jewelheist:server:shot', function(i)
     local src = source
@@ -255,7 +305,7 @@ Callback.register('case', function(src, i)
     release(src)
     local whole = not c.glass
     c.by, c.at, c.glass = src, GetGameTimer(), true
-    if not store.till then store.till = os.time() + Config.Seconds.gas end
+    if not store.till then store.till = os.time() + Config.Seconds.gas + (store.hacked and Config.Hack.seconds or 0) end
     sync()
     return { ok = true, whole = whole }
 end)
@@ -451,6 +501,7 @@ end
 ---------------------------------------------------------------- coming and going
 local function gone(src)
     last[src], runs[src] = nil, nil
+    if store.hack and store.hack.by == src then store.hack = nil end
     if release(src) then sync() end
     if store.target == src then store.target = 0 end -- IsDead(0) is nil, so the guard gives up
 end

@@ -38,5 +38,9 @@
   "err_no_gas": "No tienes gas somnífero.",
   "err_cooldown": "Mantén un perfil bajo. Podrás repetirlo en %s min.",
   "err_police": "No hay suficientes policías de servicio.",
+  "prompt_hack": "Pulsa ~INPUT_CONTEXT~ para manipular el circuito de la alarma",
+  "hack_done": "La alarma se retrasa. El equipo tiene %s segundos más en las vitrinas.",
+  "err_hack_taken": "Otra persona ya está con ello.",
+  "err_hack_locked": "Bloqueado. Inténtalo otra vez en %s s.",
   "err_access": "No tienes permiso para hacer eso."
 }

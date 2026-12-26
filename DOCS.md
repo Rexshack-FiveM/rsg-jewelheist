@@ -36,6 +36,7 @@ rsg-core 2.14.1 or newer (Discord channel `jewelheist`) and rsg-inventory 2.10.0
 | `MinPolice`, `BlockedJobs`, `Harmless` | Police needed, jobs that cannot take part, and items in hand that do not count as a weapon |
 | `Seconds.gas`, `Seconds.loud`, `GasMinutes` | Time for the cases, and how long the staff sleep |
 | `Gas`, `VentDistance` | The item, and how close to the vent |
+| `Hack` | The alarm's circuit board on the roof: puzzle, level, seconds won and lock, or `false` |
 | `AimSeconds`, `Guard` | The hold-up |
 | `UseTarget`, `Reach` | rsg-target next to the E key, and the distance to a case |
 | `FullValue`, `PayTo`, `EscapeMinutes`, `BuyerDistance` | The jewels and the buyer |
@@ -93,6 +94,9 @@ Events: `start`, `paid`, `lost`, `admin` (`Config.LogStart`, `LogPaid`, `LogLost
 
 ## 1.1.0: security cameras
 With rsg-cctv running, the cameras of the store decide what the police hear when the alarm goes off. Working cameras add a description of the crew. Dark ones leave only the part of the map: no blip and no description. Without rsg-cctv nothing changes.
+
+## 1.2.0: the alarm's circuit board
+With rsg-puzzles running, somebody on the roof can work on the alarm (`E` near the air vent) once the gas is in. Solved, the crew has 20 more seconds at the cases: 110 instead of 90. It works once per heist, also while the others are already inside, but not after the alarm went off. Whoever does it is part of the crew and gets the cooldown. `/jewelheist gas` is the quickest way to test it. Settings: `Config.Hack`.
 
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store

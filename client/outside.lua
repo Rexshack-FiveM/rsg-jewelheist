@@ -43,6 +43,46 @@ local function throw()
     Jewel.notify('gas_done', 'success', res.minutes)
 end
 
+-- A puzzle of rsg-puzzles. Waits for its end: 'solved', 'failed' or 'stopped', also when that resource is restarted meanwhile.
+local function shared(id, at, reach)
+    local how, done
+    CreateThread(function()
+        local ok, res = pcall(function() return exports['rsg-puzzles']:Play(id, { at = at, reach = reach }) end)
+        how, done = ok and res, true
+    end)
+    while not done and GetResourceState('rsg-puzzles') == 'started' do Wait(50) end
+    return how or 'stopped'
+end
+
+-- The alarm's circuit board, from where the player stands.
+local HACK = 'anim_heist@hs3f@ig1_hack_keypad@arcade@male@'
+local function hack()
+    local ped, v = PlayerPedId(), Vangelico.vent
+    local res = Jewel.call('hack')
+    if not res then return end
+    SetPedCurrentWeaponVisible(ped, false, false, false, false)
+    TaskTurnPedToFaceCoord(ped, v.x, v.y, v.z, 700)
+    Wait(700)
+    local phone
+    if Jewel.dict(HACK) then
+        local model = Jewel.model('prop_phone_ing')
+        if model then
+            phone = CreateObject(model, v.x, v.y, v.z - 10.0, false, false, false)
+            SetEntityCollision(phone, false, false)
+            AttachEntityToEntity(phone, ped, GetPedBoneIndex(ped, 28422), 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, false, false, false, false, 2, true)
+            SetModelAsNoLongerNeeded(model)
+        end
+        TaskPlayAnim(ped, HACK, 'hack_loop_var_01', 4.0, -4.0, -1, 1, 0.0, false, false, false)
+    end
+    shared(res.id, GetEntityCoords(ped), 3.0)
+    StopAnimTask(ped, HACK, 'hack_loop_var_01', 4.0)
+    if phone and DoesEntityExist(phone) then DeleteEntity(phone) end
+    RemoveAnimDict(HACK)
+    SetPedCurrentWeaponVisible(ped, true, false, false, false)
+    local done = Jewel.call('hackDone')
+    if done and done.seconds then Jewel.notify('hack_done', 'success', done.seconds) end
+end
+
 CreateThread(function()
     while true do
         local wait, pos = 1000, GetEntityCoords(PlayerPedId())
@@ -55,12 +95,13 @@ CreateThread(function()
                 if gap < 3.0 and Vangelico.climb[guide.step + 1] then guide.step = guide.step + 1 end
             end
         end
-        if pos.z > Vangelico.roof and #(pos - Vangelico.vent) < Config.VentDistance and Jewel.store and Jewel.store.phase == 'idle' then
+        if pos.z > Vangelico.roof and #(pos - Vangelico.vent) < Config.VentDistance and Jewel.store and (Jewel.store.phase == 'idle' or Jewel.store.hack) then
             wait = 0
             marker(2, vector3(Vangelico.vent.x, Vangelico.vent.y, Vangelico.vent.z + 1.2), 0.6, 0.6)
             if Jewel.free() then
-                Jewel.help('prompt_vent')
-                if IsControlJustPressed(0, 38) then CreateThread(function() Jewel.doing(throw) end) Wait(500) end
+                local idle = Jewel.store.phase == 'idle'
+                Jewel.help(idle and 'prompt_vent' or 'prompt_hack')
+                if IsControlJustPressed(0, 38) then CreateThread(function() Jewel.doing(idle and throw or hack) end) Wait(500) end
             end
         end
         Wait(wait)

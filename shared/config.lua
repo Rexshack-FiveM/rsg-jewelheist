@@ -22,6 +22,15 @@ Config.Gas = {
 }
 Config.VentDistance = 20.0    -- metres from the air vent, on the roof
 
+-- The alarm's circuit board next to the air vent. After the gas somebody of the crew can solve a puzzle there for more time at the cases.
+-- Needs rsg-puzzles. false for none.
+Config.Hack = {
+    puzzle = 'circuit',       -- 'circuit' (line up the blocks) or 'password' (put letters in order)
+    level = 'normal',         -- 'easy', 'normal' or 'hard'. Tries and time are in the config of rsg-puzzles
+    seconds = 20,             -- added to Config.Seconds.gas
+    lock = 15,                -- seconds before the next try after it was not solved
+}
+
 -- Holding up the store.
 Config.AimSeconds = 1.0       -- hold a weapon on somebody this long to start. A shot or a smashed case starts it too
 Config.Guard = {

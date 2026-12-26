@@ -38,5 +38,9 @@
   "err_no_gas": "Nu ai gaz soporific.",
   "err_cooldown": "Stai ascuns o vreme. Poți face asta din nou peste %s min.",
   "err_police": "Nu sunt destui polițiști în serviciu.",
+  "prompt_hack": "Apasă ~INPUT_CONTEXT~ ca să lucrezi la placa alarmei",
+  "hack_done": "Alarma este întârziată. Echipa are încă %s secunde la vitrine.",
+  "err_hack_taken": "Altcineva se ocupă deja de asta.",
+  "err_hack_locked": "Blocat. Încearcă din nou în %s s.",
   "err_access": "Nu ai voie să faci asta."
 }

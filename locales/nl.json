@@ -38,5 +38,9 @@
   "err_no_gas": "Je hebt geen slaapgas.",
   "err_cooldown": "Houd je eerst gedeisd. Je kunt dit over %s min weer doen.",
   "err_police": "Er is niet genoeg politie in dienst.",
+  "prompt_hack": "Druk op ~INPUT_CONTEXT~ om aan de printplaat van het alarm te werken",
+  "hack_done": "Het alarm is vertraagd. De crew heeft %s seconden extra bij de vitrines.",
+  "err_hack_taken": "Iemand anders is er al mee bezig.",
+  "err_hack_locked": "Geblokkeerd. Probeer het over %s s opnieuw.",
   "err_access": "Dat mag je niet."
 }

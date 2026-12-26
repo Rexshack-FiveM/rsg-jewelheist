@@ -38,5 +38,9 @@
   "err_no_gas": "催眠ガスを持っていない。",
   "err_cooldown": "しばらく身を隠せ。%s分後にまたできる。",
   "err_police": "勤務中の警察官が足りない。",
+  "prompt_hack": "~INPUT_CONTEXT~ で警報の回路基板を操作する",
+  "hack_done": "警報を遅らせた。ケースに使える時間が %s 秒増えた。",
+  "err_hack_taken": "ほかの人が作業中です。",
+  "err_hack_locked": "ロック中。%s 秒後にもう一度試してください。",
   "err_access": "その操作は許可されていません。"
 }

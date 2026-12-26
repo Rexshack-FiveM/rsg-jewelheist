@@ -38,5 +38,9 @@
   "err_no_gas": "Du hast kein Schlafgas.",
   "err_cooldown": "Tauch erst unter. Du kannst das in %s Min. wieder tun.",
   "err_police": "Es sind nicht genug Polizisten im Dienst.",
+  "prompt_hack": "Drücke ~INPUT_CONTEXT~, um an der Platine der Alarmanlage zu arbeiten",
+  "hack_done": "Der Alarm ist verzögert. Die Crew hat %s Sekunden mehr an den Vitrinen.",
+  "err_hack_taken": "Jemand anderes arbeitet schon daran.",
+  "err_hack_locked": "Gesperrt. Versuch es in %s s noch einmal.",
   "err_access": "Das darfst du nicht."
 }

@@ -46,6 +46,9 @@ Logged: heists started (`Config.LogStart`), jewels sold (`Config.LogPaid`), jewe
 ## 1.1.0: security cameras
 With rsg-cctv running, the cameras of the store decide what the police hear when the alarm goes off. Working cameras add a description of the crew. Dark ones leave only the part of the map: no blip and no description. Without rsg-cctv nothing changes.
 
+## 1.2.0: the alarm's circuit board
+With rsg-puzzles running, somebody on the roof can work on the alarm (`E` near the air vent) once the gas is in. Solved, the crew has 20 more seconds at the cases: 110 instead of 90. It works once per heist, also while the others are already inside, but not after the alarm went off. Whoever does it is part of the crew and gets the cooldown. `/jewelheist gas` is the quickest way to test it. Settings: `Config.Hack`.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

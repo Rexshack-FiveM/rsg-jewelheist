@@ -38,5 +38,9 @@
   "err_no_gas": "Vous n'avez pas de gaz soporifique.",
   "err_cooldown": "Faites-vous oublier. Vous pourrez recommencer dans %s min.",
   "err_police": "Il n'y a pas assez de policiers en service.",
+  "prompt_hack": "Appuie sur ~INPUT_CONTEXT~ pour travailler sur le circuit de l'alarme",
+  "hack_done": "L'alarme est retardée. L'équipe a %s secondes de plus aux vitrines.",
+  "err_hack_taken": "Quelqu'un d'autre s'en occupe déjà.",
+  "err_hack_locked": "Verrouillé. Réessaie dans %s s.",
   "err_access": "Vous n'avez pas le droit de faire cela."
 }
